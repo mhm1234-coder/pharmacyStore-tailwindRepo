@@ -1,6 +1,7 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
 /* =========================
    THEME (OPTIONAL)
 ========================= */
@@ -14,12 +15,11 @@
 /* =========================
    BASE STYLES ONLY
 ========================= */
-@layer base {
-  body {
-    @apply bg-gray-50 text-gray-800 font-sans;
-    font-family: var(--font-family);
-    
-  }
+   @layer base {
+  html {
+  @apply bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-white transition-colors duration-300;
+}
+
 
   h1 {
     @apply text-3xl font-bold;
@@ -43,7 +43,7 @@
 
   #root {
     @apply min-h-screen flex flex-col;
-    font-family: var(--font-family);
 
   }
-}
+
+   }
