@@ -29,22 +29,21 @@ export default function Navbar() {
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
-const toggleDark = () => {
-  setDarkMode(prev => {
-    const newMode = !prev;
 
-    if (newMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+  const toggleDark = () => {
+    setDarkMode(prev => {
+      const newMode = !prev;
+      if (newMode) {
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      }
+      return newMode;
+    });
+  };
 
-    return newMode;
-  });
-};
-  
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     navigate("/?q=" + search);
@@ -104,6 +103,9 @@ const toggleDark = () => {
         <li><Link className={linkClass("/about")} to="/about">About</Link></li>
         <li><Link className={linkClass("/reviews")} to="/reviews">Reviews</Link></li>
 
+        {/* ✅ PROFILE — AB HAMESHA SHOW HOGA */}
+        <li><Link className={linkClass("/profile")} to="/profile">Profile</Link></li>
+
         {/* AUTH */}
         {!user ? (
           <>
@@ -120,7 +122,6 @@ const toggleDark = () => {
           </>
         ) : (
           <>
-            <li><Link className={linkClass("/profile")} to="/profile">Profile</Link></li>
             <li>
               <button
                 onClick={handleLogout}
@@ -132,17 +133,15 @@ const toggleDark = () => {
           </>
         )}
 
-      
         {/* DARK MODE */}
-<li>
-  <button
-    onClick={toggleDark}
-    className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm px-3 py-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 hover:scale-105 transition-all duration-200 font-medium shadow-sm"
-  >
-    {darkMode ? "☀️ Light" : "🌙 Dark"}
-  </button>
-</li>
-    
+        <li>
+          <button
+            onClick={toggleDark}
+            className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm px-3 py-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 hover:scale-105 transition-all duration-200 font-medium shadow-sm"
+          >
+            {darkMode ? "☀️ Light" : "🌙 Dark"}
+          </button>
+        </li>
 
       </ul>
     </nav>

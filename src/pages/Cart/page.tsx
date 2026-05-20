@@ -2,10 +2,17 @@ import { useCart } from "../../context/CartContext";
 import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
-  const { cart, clearCart } = useCart();
+  const { clearCart } = useCart();
   const navigate = useNavigate();
 
-  const total = cart.reduce(
+  // ✅ HARDCODED ITEMS — manually display hone wale
+  const cartItems = [
+    { name: "Panadol Extra", price: 120, qty: 2 },
+    { name: "Vitamin C 1000mg", price: 300, qty: 1 },
+    { name: "Baby Lotion", price: 450, qty: 1 },
+  ];
+
+  const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.qty,
     0
   );
@@ -24,7 +31,7 @@ export default function Cart() {
       </div>
 
       {/* EMPTY STATE */}
-      {cart.length === 0 ? (
+      {cartItems.length === 0 ? (
         <div className="text-center mt-20">
           <p className="text-6xl mb-4">🛒</p>
           <p className="text-gray-500 dark:text-gray-300 text-lg">
@@ -35,7 +42,7 @@ export default function Cart() {
         <div className="space-y-4">
 
           {/* CART ITEMS */}
-          {cart.map((item, i) => (
+          {cartItems.map((item, i) => (
             <div
               key={i}
               className="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-md flex justify-between items-center border border-gray-100 dark:border-gray-700 hover:shadow-lg transition"
@@ -60,7 +67,6 @@ export default function Cart() {
             <h3 className="text-xl font-bold text-gray-800 dark:text-white">
               Total Amount
             </h3>
-
             <p className="text-2xl font-extrabold text-red-600">
               Rs {total}
             </p>

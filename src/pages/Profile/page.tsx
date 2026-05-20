@@ -20,9 +20,13 @@ export default function Profile() {
 
       <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-8 text-center">
 
-        {/* AVATAR */}
-        <div className="w-18 h-18 w-[72px] h-[72px] mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-2xl font-bold">
-          U
+        {/* ✅ AVATAR — Pharmacy Store theme ke mutabiq */}
+        <div className="w-[72px] h-[72px] mx-auto mb-4 rounded-full overflow-hidden border-4 border-red-500 shadow-md">
+          <img
+            src="https://api.dicebear.com/7.x/initials/svg?seed=PharmacyUser&backgroundColor=dc2626&textColor=ffffff"
+            alt="Profile Avatar"
+            className="w-full h-full object-cover"
+          />
         </div>
 
         {/* TITLE */}
